@@ -24,3 +24,13 @@ router.post("/login", (req, res) => {
 });
 
 module.exports = router;
+// TEMPORARY ROUTE TO GENERATE TOKEN FOR TEST USER
+router.get("/customToken/:uid", async (req, res) => {
+  try {
+    const { uid } = req.params;
+    const token = await auth.createCustomToken(uid);
+    return res.json({ token });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
